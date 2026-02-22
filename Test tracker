@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Tracker</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#0f172a;
+  color:white;
+  margin:0;
+  padding:20px;
+}
+h1{text-align:center;}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+  background:#1e293b;
+}
+th,td{
+  border:1px solid #334155;
+  padding:8px;
+  text-align:center;
+}
+th{background:#334155;}
+input{
+  width:80px;
+  padding:4px;
+}
+button{
+  margin-top:15px;
+  padding:8px 15px;
+  background:#22c55e;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📊 Test Tracker</h1>
+
+<table id="tracker">
+<thead>
+<tr>
+<th>Test</th>
+<th>Physics</th>
+<th>Chemistry</th>
+<th>Maths</th>
+<th>Score</th>
+<th>Attempt</th>
+<th>Right</th>
+<th>Wrong</th>
+<th>Accuracy %</th>
+<th>Rank</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+<button onclick="addRow()">Add Test</button>
+
+<script>
+let count=0;
+
+function addRow(){
+  count++;
+  let row=document.createElement("tr");
+
+  row.innerHTML=`
+  <td>${count}</td>
+  <td><input></td>
+  <td><input></td>
+  <td><input></td>
+  <td><input></td>
+  <td><input class="attempt"></td>
+  <td><input class="right"></td>
+  <td><input></td>
+  <td class="acc">0</td>
+  <td><input></td>
+  `;
+
+  document.querySelector("#tracker tbody").appendChild(row);
+
+  let attempt=row.querySelector(".attempt");
+  let right=row.querySelector(".right");
+  let acc=row.querySelector(".acc");
+
+  right.oninput=attempt.oninput=()=>{
+    if(attempt.value>0){
+      acc.innerText=((right.value/attempt.value)*100).toFixed(1);
+    }
+  }
+}
+</script>
+
+</body>
+</html>
